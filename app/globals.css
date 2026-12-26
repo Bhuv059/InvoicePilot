@@ -23,12 +23,66 @@ body {
     text-[#1b457c];
 }
 
+body,
+body :where(:not(button, button *)) {
+  color: #1b457c !important;
+}
+
+.err-message {
+  color: red !important;
+}
+
 /* =========================================
    App
 ========================================= */
 
 .app-layout {
   @apply min-h-screen bg-[#f7f6f7];
+}
+
+/* protected page */
+.protected-page {
+  @apply flex flex-col min-h-screen py-2;
+}
+.protected-page h1 {
+  @apply text-2xl font-bold;
+}
+.protected-page p {
+  @apply mt-4 text-lg;
+}
+
+/* Auth page */
+
+.auth-page button[type="submit"] {
+  @apply cursor-pointer bg-[#1b457c] text-[#fffe3f];
+}
+
+.auth-layout-container {
+  @apply flex min-h-screen items-center justify-center bg-[#e5e7eb] p-4;
+}
+
+.auth-layout-card {
+  @apply h-fit w-full max-w-2xl gap-2 border bg-[#f1f3f5] shadow-lg [&_main]:min-h-0!;
+}
+
+.auth-layout-card-Header {
+  @apply space-y-0 text-center;
+}
+
+.auth-layout-card-Title {
+  @apply text-xl;
+}
+
+.auth-page button[type="submit"]:hover {
+  @apply bg-[#1b457c]/90;
+}
+
+.auth-page a:hover {
+  @apply cursor-pointer;
+}
+
+.auth-page a {
+  color: #6366f1 !important;
 }
 
 /* =========================================
@@ -52,7 +106,7 @@ body {
 }
 
 .header-left h1 {
-  @apply m-0 text-3xl font-bold
+  @apply m-0 text-4xl font-semibold
     text-[#1b457c];
 }
 
@@ -81,24 +135,6 @@ body {
 
 .header-right {
   @apply flex items-center gap-2;
-}
-
-.header-button {
-  @apply flex
-    items-center
-    border-0
-    px-2
-    py-2
-    text-[#1b457c]
-    cursor-pointer;
-}
-
-.user-button {
-  @apply rounded-full bg-[#1b457c] text-[#fffe3f];
-}
-
-.user-button:hover {
-  @apply bg-[#fffe3f] text-[#1b457c];
 }
 
 /* =========================================
@@ -161,16 +197,24 @@ body {
     px-3
     py-3
     bg-[#1b457c]
-    text-[14px]
+    text-base
     font-medium
-    text-[#fffe3f]
+    text-[#fffe3f]!
     no-underline
     transition-colors
     duration-200;
 }
 
 .sidebar-link:hover {
-  @apply bg-[#fffe3f] text-[#1b457c];
+  @apply bg-[#fffe3f] text-[#1b457c]!;
+}
+
+.sidebar-link span {
+  @apply text-[#fffe3f]!;
+}
+
+.sidebar-link:hover span {
+  @apply text-[#1b457c]!;
 }
 
 /* =========================================
@@ -240,13 +284,6 @@ body {
 
   .logo-box {
     @apply h-15 w-15;
-  }
-
-  .header-button {
-    @apply h-10
-      w-10
-      justify-center
-      p-0;
   }
 
   .main-content {
@@ -375,7 +412,7 @@ body {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-[#1b457c];
   }
   html {
     @apply font-sans;

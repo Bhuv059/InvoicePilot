@@ -11,7 +11,7 @@ export default function Sidebar({ sidebarOpen, onMenuClick }: SidebarProps) {
     <div className={`sidebar-container ${sidebarOpen ? "open" : ""}`}>
       <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
         <nav className="sidebar-nav">
-          <Link href="/" className="sidebar-link active" onClick={onMenuClick}>
+          <Link href="/dashboard" className="sidebar-link active" onClick={onMenuClick}>
             <LayoutDashboard size={20} />
             <span>Dashboard</span>
           </Link>
@@ -19,6 +19,14 @@ export default function Sidebar({ sidebarOpen, onMenuClick }: SidebarProps) {
           <Link href="/invoices" className="sidebar-link" onClick={onMenuClick}>
             <FileText size={20} />
             <span>Invoices</span>
+          </Link>
+          <Link href="/clients" className="sidebar-link" onClick={onMenuClick}>
+            <FileText size={20} />
+            <span>Clients</span>
+          </Link>
+          <Link href="/settings" className="sidebar-link" onClick={onMenuClick}>
+            <FileText size={20} />
+            <span>Settings</span>
           </Link>
         </nav>
       </aside>
